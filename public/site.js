@@ -5,61 +5,92 @@ const $ = id => document.getElementById(id);
 const WAYS = [
   { skill: 'Persuasion', has: 2, ok: 'He laughs despite himself and lets you through.', fail: '“Nice try.” He cracks his knuckles.' },
   { skill: 'Intimidation', has: 1, ok: 'He swallows and suddenly finds his boots very interesting.', fail: 'He does not care for that at all.' },
-  { skill: 'Stealth', has: 3, ok: 'You slip in through a melt-hole.', fail: 'You knock over an empty barrel. It booms through the whole quay.' }
+  { skill: 'Stealth', has: 3, ok: 'You slip in through a melt-hole. Inside, you hear Mira say she wears “the blue stone” at her throat.', fail: 'You knock over an empty barrel. It booms through the whole quay.' }
 ];
 const NEEDS = 3;
 const DECK = [0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, -1, -1, -1, -1, -1, -2, 2, 'miss', 'double'];
-const sign = n => (n < 0 ? '−' : '+') + Math.abs(n);
-const start = $('result').innerHTML;
-let way = null;
+const KIND = c => typeof c === 'string' ? c : c > 0 ? 'up' : c < 0 ? 'down' : '';
+const FACE = c => c === 'miss' ? '✕' : c === 'double' ? '×2' : (c < 0 ? '−' : '+') + Math.abs(c);
+const ways = [...document.querySelectorAll('[data-way]')];
+const scene = $('scene').innerHTML;
+let way = null, won = false;
 
+const see = (el, block) => { const b = el.getBoundingClientRect(); if (b.top < 0 || b.bottom > innerHeight) el.scrollIntoView({ block }); };
+
+// The skill, a card you still have to draw, and the difficulty.
 function choose(i) {
   way = WAYS[i];
-  document.querySelectorAll('.choice').forEach((b, n) => b.setAttribute('aria-pressed', n === i));
+  ways.forEach((b, n) => b.setAttribute('aria-pressed', n === i));
   $('testOf').textContent = 'Test of';
   $('testName').textContent = way.skill;
-  $('mine').textContent = way.has;
   $('mine').className = 'shield big ' + way.skill.toLowerCase();
-  $('card').classList.remove('on');
+  $('mine').querySelector('b').textContent = way.has;
+  $('mineName').textContent = 'Your ' + way.skill;
+  $('hint').textContent = 'Tap the card to draw from your Fate Deck.';
+  fresh();
   $('card').disabled = false;
-  $('again').hidden = true;
-  $('result').innerHTML = '<p>Tap the card to draw from your Fate Deck.</p>';
-  const box = $('test').getBoundingClientRect();
-  if (box.bottom > innerHeight || box.top < 0) $('test').scrollIntoView({ block: 'nearest' });
+  see($('test'), 'end');
   $('card').focus({ preventScroll: true });
+}
+function fresh() {
+  $('card').classList.remove('on');
+  $('card').disabled = true;
+  $('hint').hidden = false;
+  $('result').hidden = $('continue').hidden = true;
 }
 
 function draw() {
   const c = DECK[Math.floor(Math.random() * DECK.length)];
-  const total = c === 'miss' ? 0 : c === 'double' ? way.has * 2 : way.has + c;
-  const ok = total >= NEEDS;
-  $('face').textContent = c === 'miss' ? '✕' : c === 'double' ? '×2' : sign(c);
-  $('face').className = 'face front ' + (typeof c === 'string' ? c : c > 0 ? 'up' : c < 0 ? 'down' : '');
+  const total = c === 'miss' ? null : c === 'double' ? way.has * 2 : way.has + c;
+  won = total !== null && total >= NEEDS;
+  $('value').textContent = FACE(c);
+  $('face').className = 'face front ' + KIND(c);
   $('card').classList.add('on');
   $('card').disabled = true;
-  $('result').innerHTML = `<b class="${ok ? 'good' : 'bad'}"></b><p></p>`;
-  $('result').firstChild.textContent = c === 'miss' ? 'A miss always fails' : `${total} against ${NEEDS}: ${ok ? 'success' : 'not enough'}`;
-  $('result').lastChild.textContent = ok ? way.ok : way.fail;
-  $('again').hidden = false;
+  const [sum, against] = $('total').children, text = $('verdict').querySelector('span');
+  sum.textContent = total === null ? 'Miss' : `${way.has} ${c === 'double' ? '×2' : (c < 0 ? '− ' : '+ ') + Math.abs(c)} = ${total}`;
+  against.textContent = `${won ? '≥' : '<'} ${NEEDS}`;
+  text.textContent = won ? 'Success' : 'Failure';
+  $('verdict').className = 'chip ' + (won ? 'good' : 'bad');
+  $('tick').setAttribute('d', won ? 'M5 12.5 10 17 19 7' : 'M5 12h14');
+  $('note').textContent = typeof c === 'string' ? 'The deck is reshuffled after this check.' : FACE(c) + ' goes to the discard pile.';
+  $('hint').hidden = true;
+  $('result').hidden = $('continue').hidden = false;
+  see($('test'), 'end');
+  $('continue').focus({ preventScroll: true });
 }
 
+// Back in the story: read how it went, and try something else if you like.
+function goOn() {
+  $('scene').textContent = won ? way.ok : way.fail;
+  ways.forEach(b => { b.hidden = true; });
+  $('back').hidden = false;
+  rest('Try another way to draw a new card.');
+  see($('moment'), 'center');
+  $('back').focus({ preventScroll: true });
+}
 function again() {
-  document.querySelectorAll('.choice').forEach(b => b.setAttribute('aria-pressed', false));
-  $('testOf').textContent = 'Your Fate Deck';
-  $('testName').textContent = 'No dice';
-  $('mine').textContent = '?';
+  $('scene').innerHTML = scene;
+  ways.forEach(b => { b.hidden = false; b.setAttribute('aria-pressed', false); });
+  $('back').hidden = true;
+  rest('Every test draws a card from your own deck. Choose what you do.');
+  ways[0].focus({ preventScroll: true });
+}
+// No test at the moment: the deck lies ready.
+function rest(hint) {
+  $('testOf').textContent = 'Your fate';
+  $('testName').textContent = 'The Fate Deck';
   $('mine').className = 'shield big';
-  $('card').classList.remove('on');
-  $('again').hidden = true;
-  $('result').innerHTML = start;
-  document.querySelector('.choice').focus({ preventScroll: true });
-  const top = $('choices').getBoundingClientRect().top;
-  if (top < 0) $('choices').scrollIntoView({ block: 'center' });
+  $('mine').querySelector('b').textContent = '?';
+  $('mineName').textContent = 'Your skill';
+  $('hint').textContent = hint;
+  fresh();
 }
 
-document.querySelectorAll('.choice').forEach((b, i) => { b.onclick = () => choose(i); });
+ways.forEach((b, i) => { b.onclick = () => choose(i); });
 $('card').onclick = draw;
-$('again').onclick = again;
+$('continue').onclick = goOn;
+$('back').onclick = again;
 
 /* Buttons of which one is chosen. */
 function pickOne(buttons, show) {

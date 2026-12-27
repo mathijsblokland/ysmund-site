@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ysmund: The Dark Beacon</title>
-<meta name="description" content="A story-driven fantasy game about the last harbour in the north, and the fire that keeps the mist away. Coming soon.">
+<meta name="description" content="A story-driven fantasy game about the last harbour in the north, and the fire that keeps the mist away. Coming soon to the App Store, Google Play and your browser.">
 <link rel="canonical" href="https://ysmund.app/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Ysmund: The Dark Beacon">
@@ -28,13 +28,13 @@
     <a href="#play">How it plays</a>
     <a href="#map">The map</a>
   </nav>
-  <div class="view"><img src="/images/late_gull.webp" srcset="/images/late_gull_small.webp 960w, /images/late_gull.webp 1672w" sizes="(max-width: 700px) 700px, 108vw" width="1672" height="941" fetchpriority="high" alt="A hooded traveller stands on the deck of the Late Gull and looks at Ysmund, with the Beacon burning on its cliff"></div>
+  <div class="view"><img src="/images/late_gull.webp" srcset="/images/late_gull_small.webp 960w, /images/late_gull.webp 1672w" sizes="(max-width: 700px) 700px, min(1600px, 100vw)" width="1672" height="941" fetchpriority="high" alt="A hooded traveller stands on the deck of the Late Gull and looks at Ysmund, with the Beacon burning on its cliff"></div>
   <div class="wrap opening">
     <h1>Ysmund <span>The Dark Beacon</span></h1>
     <div class="pitch">
       <p class="lead">For three hundred years one fire has kept the mist away from the last harbour in the north. This winter it flickers.</p>
-      <p class="soon">Coming soon</p>
-      <p class="quiet">A story-driven fantasy game for your browser, on phone or computer.</p>
+      <a class="gold" href="#app"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>Coming soon</a>
+      <p class="quiet">A story-driven fantasy game, soon on the App Store and Google Play.</p>
     </div>
   </div>
 </header>
@@ -73,25 +73,38 @@
       <p class="over">Try a moment from the game</p>
       <h2 id="moment">The Sunken Quay</h2>
       <svg class="rule" viewBox="0 0 150 14" aria-hidden="true"><path d="M0 7h58M92 7h58" stroke="#B08A4E"/><path d="M75 1.5 80.5 7 75 12.5 69.5 7z" fill="none" stroke="#B08A4E" stroke-width="1.4"/><path d="M75 5l2 2-2 2-2-2z" fill="#B08A4E"/><circle cx="64" cy="7" r="1.4" fill="#B08A4E"/><circle cx="86" cy="7" r="1.4" fill="#B08A4E"/></svg>
-      <p class="tale">Beneath the old pier, half swallowed by ice, lies the <b>Sunken Quay</b>: the smugglers' den. Green lanterns sway. A doorman the size of a wardrobe blocks the way.</p>
+      <p class="tale" id="scene">Beneath the old pier, half swallowed by ice, lies the <b>Sunken Quay</b>: the smugglers' den. Green lanterns sway. A doorman the size of a wardrobe blocks the way.</p>
       <div class="choices" id="choices">
-        <button type="button" class="choice" data-way="0"><span class="shield persuasion">2</span><span class="what"><span class="skill persuasion">Persuasion</span><span>Charm the doorman</span><span class="chip persuasion"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h11a1 1 0 0 1 1 1v15a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM4 6v13a2 2 0 0 0 2 2M13.5 8.5l1.5 3-1.5 3-1.5-3z"/></svg>Test · Persuasion 2 vs 3</span></span></button>
-        <button type="button" class="choice" data-way="1"><span class="shield intimidation">1</span><span class="what"><span class="skill intimidation">Intimidation</span><span>Intimidate the doorman</span><span class="chip intimidation"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h11a1 1 0 0 1 1 1v15a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM4 6v13a2 2 0 0 0 2 2M13.5 8.5l1.5 3-1.5 3-1.5-3z"/></svg>Test · Intimidation 1 vs 3</span></span></button>
-        <button type="button" class="choice" data-way="2"><span class="shield stealth">3</span><span class="what"><span class="skill stealth">Stealth</span><span>Sneak in round the back</span><span class="chip stealth"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h11a1 1 0 0 1 1 1v15a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM4 6v13a2 2 0 0 0 2 2M13.5 8.5l1.5 3-1.5 3-1.5-3z"/></svg>Test · Stealth 3 vs 3</span></span></button>
+        <button type="button" class="choice talk" id="back" hidden><span class="round"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg></span><span>Try another way</span></button>
+        <button type="button" class="choice" data-way="0"><span class="shield persuasion"><svg viewBox="0 0 38 42" aria-hidden="true"><path d="M19 1.5 35.5 7v13c0 10.5-7.5 17-16.5 20.5C10 37 2.5 30.5 2.5 20V7z"/><path d="M19 5 32 9.5v10.5c0 8.5-6 14-13 17-7-3-13-8.5-13-17V9.5z"/></svg><b>2</b></span><span class="what"><span class="skill persuasion">Persuasion</span><span>Charm the doorman</span><span class="chip persuasion"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h11a1 1 0 0 1 1 1v15a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM4 6v13a2 2 0 0 0 2 2M13.5 8.5l1.5 3-1.5 3-1.5-3z"/></svg>Test · Persuasion 2 vs 3</span></span></button>
+        <button type="button" class="choice" data-way="1"><span class="shield intimidation"><svg viewBox="0 0 38 42" aria-hidden="true"><path d="M19 1.5 35.5 7v13c0 10.5-7.5 17-16.5 20.5C10 37 2.5 30.5 2.5 20V7z"/><path d="M19 5 32 9.5v10.5c0 8.5-6 14-13 17-7-3-13-8.5-13-17V9.5z"/></svg><b>1</b></span><span class="what"><span class="skill intimidation">Intimidation</span><span>Intimidate the doorman</span><span class="chip intimidation"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h11a1 1 0 0 1 1 1v15a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM4 6v13a2 2 0 0 0 2 2M13.5 8.5l1.5 3-1.5 3-1.5-3z"/></svg>Test · Intimidation 1 vs 3</span></span></button>
+        <button type="button" class="choice" data-way="2"><span class="shield stealth"><svg viewBox="0 0 38 42" aria-hidden="true"><path d="M19 1.5 35.5 7v13c0 10.5-7.5 17-16.5 20.5C10 37 2.5 30.5 2.5 20V7z"/><path d="M19 5 32 9.5v10.5c0 8.5-6 14-13 17-7-3-13-8.5-13-17V9.5z"/></svg><b>3</b></span><span class="what"><span class="skill stealth">Stealth</span><span>Sneak in round the back</span><span class="chip stealth"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h11a1 1 0 0 1 1 1v15a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM4 6v13a2 2 0 0 0 2 2M13.5 8.5l1.5 3-1.5 3-1.5-3z"/></svg>Test · Stealth 3 vs 3</span></span></button>
       </div>
     </div>
-    <div class="test" id="test" data-skill="stealth">
-      <p class="over" id="testOf">Your Fate Deck</p>
-      <p class="name" id="testName">No dice</p>
+    <!-- The same screen as a test in the game (showCheck in js/engine.js). -->
+    <div class="test" id="test">
+      <p class="over" id="testOf">Your fate</p>
+      <p class="name" id="testName">The Fate Deck</p>
+      <svg class="rule" viewBox="0 0 150 14" aria-hidden="true"><path d="M0 7h58M92 7h58" stroke="#C99A4A"/><path d="M75 1.5 80.5 7 75 12.5 69.5 7z" fill="none" stroke="#C99A4A" stroke-width="1.4"/><path d="M75 5l2 2-2 2-2-2z" fill="#C99A4A"/><circle cx="64" cy="7" r="1.4" fill="#C99A4A"/><circle cx="86" cy="7" r="1.4" fill="#C99A4A"/></svg>
       <div class="sum">
-        <div class="side"><span class="shield big" id="mine">?</span><small>Your skill</small></div>
+        <div class="side"><span class="shield big" id="mine"><svg viewBox="0 0 38 42" aria-hidden="true"><path d="M19 1.5 35.5 7v13c0 10.5-7.5 17-16.5 20.5C10 37 2.5 30.5 2.5 20V7z"/><path d="M19 5 32 9.5v10.5c0 8.5-6 14-13 17-7-3-13-8.5-13-17V9.5z"/></svg><b>?</b></span><small id="mineName">Your skill</small></div>
+        <span class="op">+</span>
         <button type="button" id="card" class="card" disabled aria-label="Draw a card">
-          <span class="flipper"><span class="face back"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="22" fill="#141A22" stroke="#C99A4A" stroke-width="2"/><path d="M32 14l5 14-5 4-5-4zM32 50l5-14-5-4-5 4z" fill="#E0A040"/><circle cx="32" cy="32" r="3" fill="#141A22" stroke="#E0A040"/></svg></span><span class="face front" id="face"></span></span>
+          <span class="flipper"><span class="face back"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="14" fill="#141A22" stroke="#C99A4A" stroke-width="1.2"/><path d="M20 9l3 11-3 11-3-11z" fill="#E0A040"/><circle cx="20" cy="20" r="2" fill="#141A22"/></svg></span><span class="face front" id="face"><span id="value"></span></span></span>
         </button>
-        <div class="side"><span class="shield big dc">3</span><small>Difficulty</small></div>
+        <span class="op">vs</span>
+        <div class="side"><span class="shield big dc"><svg viewBox="0 0 38 42" aria-hidden="true"><path d="M19 1.5 35.5 7v13c0 10.5-7.5 17-16.5 20.5C10 37 2.5 30.5 2.5 20V7z"/><path d="M19 5 32 9.5v10.5c0 8.5-6 14-13 17-7-3-13-8.5-13-17V9.5z"/></svg><b>3</b></span><small>Difficulty</small></div>
       </div>
-      <div class="result" id="result" aria-live="polite"><p>You draw from your own Fate Deck, and you make it better as you grow. Choose what you do.</p></div>
-      <button type="button" class="again" id="again" hidden>Try another way</button>
+      <div aria-live="polite">
+        <p class="hint" id="hint">Every test draws a card from your own deck. Choose what you do.</p>
+        <div class="result" id="result" hidden>
+          <i></i><i></i><i></i><i></i>
+          <div class="top"><span class="lab">Result</span><span class="chip" id="verdict"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="tick" d="M5 12.5 10 17 19 7"/></svg><span></span></span></div>
+          <p class="total" id="total"><span></span> <small></small></p>
+          <p class="note" id="note"></p>
+        </div>
+      </div>
+      <button type="button" class="gold" id="continue" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Continue</button>
     </div>
   </div>
 </section>
@@ -151,11 +164,25 @@
   </div>
 </section>
 
+<section id="app" class="app" aria-labelledby="appTitle">
+  <div class="wrap">
+    <img src="/images/icon-192.png" width="132" height="132" loading="lazy" alt="">
+    <div>
+      <h2 id="appTitle">Soon in your pocket</h2>
+      <p>Ysmund is coming to iPhone and Android. You will find it in the App Store and on Google Play, and you can play it in your browser too.</p>
+    </div>
+    <ul>
+      <li><small>Coming soon to the</small>App Store</li>
+      <li><small>Coming soon to</small>Google Play</li>
+    </ul>
+  </div>
+</section>
+
 <section class="wrap know" aria-labelledby="know">
   <h2 id="know">Before you sail</h2>
   <dl>
-    <div><dt>Nothing to install</dt><dd>It runs in your browser. Add it to your Home Screen and it opens like an app.</dd></div>
-    <div><dt>Works offline</dt><dd>After the first visit you can play without a connection. Your hero is saved on your own device.</dd></div>
+    <div><dt>App or browser</dt><dd>Play the app on your phone, or open the game in your browser without installing anything.</dd></div>
+    <div><dt>Works offline</dt><dd>Once the game has loaded, you can play without a connection. Your hero is saved on your own device.</dd></div>
     <div><dt>At your own pace</dt><dd>There is no timer and there are no other players. Stop in the middle of a scene and come back tomorrow.</dd></div>
     <div><dt>In the workshop</dt><dd>The first three chapters are written, in English. The game is now being tested and polished.</dd></div>
   </dl>
