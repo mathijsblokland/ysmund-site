@@ -1,4 +1,4 @@
-// The small things on the page that react: the Sunken Quay, the folk and the map. Nothing is stored or sent.
+// The small things on the page that react: the Sunken Quay and the folk. Nothing is stored or sent.
 const $ = id => document.getElementById(id);
 
 /* The Sunken Quay (chapter 1). The deck is the one every new hero starts with. */
@@ -101,23 +101,9 @@ function pickOne(buttons, show) {
 
 const FOLK = [
   ['The Northfolk built Ysmund, its harbour and its beacon. They are stubborn, practical people who mend nets in a gale.', 'Nobody distrusts you for your face. Doors that close to strangers open a little easier.'],
-  ['An old people, tall and fine-boned, who read the ice and the northern lights the way others read letters.', 'You can greet the clans of Hvitmark in their old tongue. In Ysmund you are traded with, and watched.'],
+  ['An old people, tall and fine-boned, who read the ice and the northern lights the way others read letters.', 'You can greet the northern clans in their old tongue. In Ysmund you are traded with, and watched.'],
   ['Cat-folk who follow the trade roads and never stay anywhere for long. Charming, curious and very good with a coin purse.', 'Merchants hear you out. They count their spoons afterwards.'],
-  ['Calm marsh-dwellers from the fens of Croakwater, with a humour so dry that most people miss it.', 'Where others see a frozen stream, you see a way in: swim beneath the ice.'],
+  ['Calm marsh-dwellers from the fens, with a humour so dry that most people miss it.', 'Where others see a frozen stream, you see a way in: swim beneath the ice.'],
   ['Broad, scaled folk from the mountain holds, with ember in their blood. They keep their oaths and do not forget an insult.', 'People back down for you. You can break up a fight with a look.']
 ];
 pickOne([...$('folk').children], i => { [$('lore').textContent, $('tale').textContent] = FOLK[i]; });
-
-const PLACES = [
-  ['ysmund', 'Ysmund', 'Frozen quays, crooked houses and the beacon on its cliff. Home, for now.'],
-  ['camp', 'Hvitmark', 'Tents of whalebone and hide on the white plain. The clans trade, and watch.'],
-  ['greyhold', 'Greyhold', 'Stone houses stacked up a grey mountainside, forges burning day and night.'],
-  ['saltmere', 'Saltmere', 'Colourful merchant houses, striped sails and an abbey full of old star-charts.'],
-  ['ruin', 'The Drowned Spire', 'A half-sunken stone tower on a sea stack, reached only at low tide. Built by the same hands as the beacon?']
-];
-pickOne([...document.querySelectorAll('.pin')], i => {
-  const [id, name, text] = PLACES[i];
-  $('placeArt').src = `/images/place_${id}.webp`;
-  $('placeName').textContent = name;
-  $('placeText').textContent = text;
-});

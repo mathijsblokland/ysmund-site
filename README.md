@@ -11,4 +11,4 @@ De openbare website van **Ysmund: The Dark Beacon**, op https://ysmund.app. Het 
 
 **Secrets** (Settings > Secrets and variables > Actions): `CLOUDFLARE_API_TOKEN` en `CLOUDFLARE_ACCOUNT_ID`.
 
-**Afspraken:** Brits Engels, geen link naar het spel zolang er "Coming soon" staat, en geen beloftes over prijs, datum of leeftijd die nog niet vastliggen. De teksten van de Sunken Quay komen uit hoofdstuk 1.
+**Afspraken:** Brits Engels, geen link naar het spel zolang er "Coming soon" staat, en geen beloftes over prijs, datum of leeftijd die nog niet vastliggen. Andere plaatsen dan Ysmund krijgen geen naam, beeld of uitleg, ook niet in schermafbeeldingen. De teksten van de Sunken Quay komen uit hoofdstuk 1.
