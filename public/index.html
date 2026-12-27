@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ysmund: The Dark Beacon</title>
+<meta name="description" content="A story-driven fantasy game about the last harbour in the north, and the fire that keeps the mist away. Coming soon.">
+<link rel="canonical" href="https://ysmund.app/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ysmund: The Dark Beacon">
+<meta property="og:description" content="For three hundred years one fire has kept the mist away. This winter it flickers. Coming soon.">
+<meta property="og:url" content="https://ysmund.app/">
+<meta property="og:image" content="https://ysmund.app/images/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#10171F">
+<link rel="icon" href="/images/icon-192.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<link rel="preload" href="/fonts/im-fell-english-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<script src="/site.js" defer></script>
+</head>
+<body>
+
+<header class="hero">
+  <nav class="menu" aria-label="Main">
+    <a href="#story">The story</a>
+    <a href="#heroes">Heroes</a>
+    <a href="#play">How it plays</a>
+    <a href="#map">The map</a>
+  </nav>
+  <div class="view"><img src="/images/late_gull.webp" srcset="/images/late_gull_small.webp 960w, /images/late_gull.webp 1672w" sizes="(max-width: 700px) 700px, 108vw" width="1672" height="941" fetchpriority="high" alt="A hooded traveller stands on the deck of the Late Gull and looks at Ysmund, with the Beacon burning on its cliff"></div>
+  <div class="wrap opening">
+    <h1>Ysmund <span>The Dark Beacon</span></h1>
+    <div class="pitch">
+      <p class="lead">For three hundred years one fire has kept the mist away from the last harbour in the north. This winter it flickers.</p>
+      <p class="soon">Coming soon</p>
+      <p class="quiet">A story-driven fantasy game for your browser, on phone or computer.</p>
+    </div>
+  </div>
+</header>
+
+<main>
+<section id="story" class="wrap story">
+  <div class="scene">
+    <img src="/images/intro_frostsea.webp" width="1400" height="788" loading="lazy" alt="Grey water, black cliffs and drifting ice at sunset">
+    <div>
+      <h2>The Frostsea</h2>
+      <p>At the top of the world lies the Frostsea: grey water, black cliffs and ice that never quite melts. In winter the sun barely rises. In the longest nights it does not rise at all.</p>
+    </div>
+  </div>
+  <div class="scene flip">
+    <img src="/images/intro_silence.webp" width="1400" height="788" loading="lazy" alt="Mist creeps between empty wooden houses; one door stands open">
+    <div>
+      <h2>The Pale Silence</h2>
+      <p>On the darkest nights a white mist rises from the sea. It makes no sound. Towns it reaches are left empty, with tables still laid and fires gone cold.</p>
+      <p>Nobody knows what it is. Everybody knows what keeps it away: light.</p>
+    </div>
+  </div>
+  <div class="scene">
+    <img src="/images/intro_beacon.webp" width="1400" height="788" loading="lazy" alt="The Beacon of Ysmund, a stone tower on a snowy cliff above the harbour">
+    <div>
+      <h2>The Beacon of Ysmund</h2>
+      <p>In a few days the town celebrates Lantern Night, when every lamp is lit in thanks. But the Beacon flickers, and its old keeper has stopped sleeping. Then the last ship of the year comes in through the ice, with a stranger on its deck.</p>
+      <p class="you">That stranger is you.</p>
+    </div>
+  </div>
+</section>
+
+<!-- A moment from chapter 1. It looks and works like a scene in the game; site.js holds the texts and the deck. -->
+<section class="parchment" aria-labelledby="moment">
+  <div class="wrap quay">
+    <div class="page">
+      <p class="over">Try a moment from the game</p>
+      <h2 id="moment">The Sunken Quay</h2>
+      <svg class="rule" viewBox="0 0 150 14" aria-hidden="true"><path d="M0 7h58M92 7h58" stroke="#B08A4E"/><path d="M75 1.5 80.5 7 75 12.5 69.5 7z" fill="none" stroke="#B08A4E" stroke-width="1.4"/><path d="M75 5l2 2-2 2-2-2z" fill="#B08A4E"/><circle cx="64" cy="7" r="1.4" fill="#B08A4E"/><circle cx="86" cy="7" r="1.4" fill="#B08A4E"/></svg>
+      <p class="tale">Beneath the old pier, half swallowed by ice, lies the <b>Sunken Quay</b>: the smugglers' den. Green lanterns sway. A doorman the size of a wardrobe blocks the way.</p>
+      <div class="choices" id="choices">
+        <button type="button" class="choice" data-way="0"><span class="shield persuasion">2</span><span class="what"><span class="skill persuasion">Persuasion</span><span>Charm the doorman</span><span class="chip persuasion"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h11a1 1 0 0 1 1 1v15a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM4 6v13a2 2 0 0 0 2 2M13.5 8.5l1.5 3-1.5 3-1.5-3z"/></svg>Test · Persuasion 2 vs 3</span></span></button>
+        <button type="button" class="choice" data-way="1"><span class="shield intimidation">1</span><span class="what"><span class="skill intimidation">Intimidation</span><span>Intimidate the doorman</span><span class="chip intimidation"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h11a1 1 0 0 1 1 1v15a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM4 6v13a2 2 0 0 0 2 2M13.5 8.5l1.5 3-1.5 3-1.5-3z"/></svg>Test · Intimidation 1 vs 3</span></span></button>
+        <button type="button" class="choice" data-way="2"><span class="shield stealth">3</span><span class="what"><span class="skill stealth">Stealth</span><span>Sneak in round the back</span><span class="chip stealth"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h11a1 1 0 0 1 1 1v15a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM4 6v13a2 2 0 0 0 2 2M13.5 8.5l1.5 3-1.5 3-1.5-3z"/></svg>Test · Stealth 3 vs 3</span></span></button>
+      </div>
+    </div>
+    <div class="test" id="test" data-skill="stealth">
+      <p class="over" id="testOf">Your Fate Deck</p>
+      <p class="name" id="testName">No dice</p>
+      <div class="sum">
+        <div class="side"><span class="shield big" id="mine">?</span><small>Your skill</small></div>
+        <button type="button" id="card" class="card" disabled aria-label="Draw a card">
+          <span class="flipper"><span class="face back"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="22" fill="#141A22" stroke="#C99A4A" stroke-width="2"/><path d="M32 14l5 14-5 4-5-4zM32 50l5-14-5-4-5 4z" fill="#E0A040"/><circle cx="32" cy="32" r="3" fill="#141A22" stroke="#E0A040"/></svg></span><span class="face front" id="face"></span></span>
+        </button>
+        <div class="side"><span class="shield big dc">3</span><small>Difficulty</small></div>
+      </div>
+      <div class="result" id="result" aria-live="polite"><p>You draw from your own Fate Deck, and you make it better as you grow. Choose what you do.</p></div>
+      <button type="button" class="again" id="again" hidden>Try another way</button>
+    </div>
+  </div>
+</section>
+
+<section id="heroes" class="wrap">
+  <h2 class="large">Who steps off the ship?</h2>
+  <p class="intro">Choose your folk, your past and your class. People will treat you differently, and some doors only open for some heroes.</p>
+  <div class="folk" id="folk">
+    <button type="button" aria-pressed="false"><img src="/images/race_human.webp" width="332" height="900" loading="lazy" alt=""><span>Northfolk</span></button>
+    <button type="button" aria-pressed="true"><img src="/images/race_rimeborn.webp" width="307" height="900" loading="lazy" alt=""><span>Rimeborn</span></button>
+    <button type="button" aria-pressed="false"><img src="/images/race_felari.webp" width="399" height="900" loading="lazy" alt=""><span>Felari</span></button>
+    <button type="button" aria-pressed="false"><img src="/images/race_frogfolk.webp" width="439" height="900" loading="lazy" alt=""><span>Frogfolk</span></button>
+    <button type="button" aria-pressed="false"><img src="/images/race_drakkin.webp" width="441" height="900" loading="lazy" alt=""><span>Drakkin</span></button>
+  </div>
+  <div class="about" aria-live="polite">
+    <p id="lore">An old people, tall and fine-boned, who read the ice and the northern lights the way others read letters.</p>
+    <p id="tale" class="quiet">You can greet the clans of Hvitmark in their old tongue. In Ysmund you are traded with, and watched.</p>
+  </div>
+  <div class="classes">
+    <div><img src="/images/class_fighter.webp" width="96" height="96" loading="lazy" alt=""><div><h3>Fighter</h3><p>Steel and nerve. Holds the line.</p><p class="quiet">Blade, Shield, Warlord</p></div></div>
+    <div><img src="/images/class_mage.webp" width="96" height="96" loading="lazy" alt=""><div><h3>Mage</h3><p>Draws runes of fire and frost.</p><p class="quiet">Flame, Frost, Runelore</p></div></div>
+    <div><img src="/images/class_ranger.webp" width="96" height="96" loading="lazy" alt=""><div><h3>Ranger</h3><p>Bow, beast and the wild roads.</p><p class="quiet">Archery, Beastbond, Wayfinding</p></div></div>
+    <div><img src="/images/class_rogue.webp" width="96" height="96" loading="lazy" alt=""><div><h3>Rogue</h3><p>Liar, charmer and shadow.</p><p class="quiet">Shadow, Silvertongue, Trickery</p></div></div>
+    <div><img src="/images/class_alchemist.webp" width="96" height="96" loading="lazy" alt=""><div><h3>Alchemist</h3><p>Brews, bombs and clever hands.</p><p class="quiet">Brewing, Bombs, Transmutation</p></div></div>
+  </div>
+</section>
+
+<section id="play" class="band">
+  <div class="wrap">
+    <h2 class="large">Every choice leaves a mark</h2>
+    <div class="screens">
+      <figure><img src="/images/s_story.webp" width="780" height="1688" loading="lazy" alt="Screen from the game: the square of Ysmund, with places you can go"><figcaption><h3>Read and decide</h3>Talk, trick, sneak or fight. The people of Ysmund remember what you did, and the story ends the way you made it end.</figcaption></figure>
+      <figure><img src="/images/s_tree.webp" width="780" height="1688" loading="lazy" alt="Screen from the game: the skill tree of a mage"><figcaption><h3>Grow your own way</h3>Follow the paths of your class and your folk through the skill tree. Each step gives you a new trick or a better Fate Deck.</figcaption></figure>
+      <figure><img src="/images/s_map.webp" width="780" height="1688" loading="lazy" alt="Screen from the game: the map with roads from Ysmund"><figcaption><h3>Take to the road</h3>After the first chapter the land lies open. Trade between towns, lead your own caravan, craft your gear, or lose your coins at a tavern table.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="map" class="wrap world">
+  <div class="chart" id="chart">
+    <img src="/images/map.webp" width="1170" height="1560" loading="lazy" alt="">
+    <svg viewBox="0 0 390 520" aria-hidden="true"><path d="M92 222Q160 140 236 96M92 222Q200 240 318 312M92 222Q88 320 128 404M236 96Q310 200 318 312M318 312Q240 390 128 404M92 222Q60 160 54 90"/></svg>
+    <button type="button" class="pin ysmund" aria-pressed="true"><img src="/images/place_ysmund.webp" width="76" height="76" loading="lazy" alt=""><span>Ysmund</span></button>
+    <button type="button" class="pin camp" aria-pressed="false"><img src="/images/place_camp.webp" width="76" height="76" loading="lazy" alt=""><span>Hvitmark</span></button>
+    <button type="button" class="pin greyhold" aria-pressed="false"><img src="/images/place_greyhold.webp" width="76" height="76" loading="lazy" alt=""><span>Greyhold</span></button>
+    <button type="button" class="pin saltmere" aria-pressed="false"><img src="/images/place_saltmere.webp" width="76" height="76" loading="lazy" alt=""><span>Saltmere</span></button>
+    <button type="button" class="pin ruin" aria-pressed="false"><img src="/images/place_ruin.webp" width="76" height="76" loading="lazy" alt=""><span>Drowned Spire</span></button>
+  </div>
+  <div class="place">
+    <h2 class="large">The Rimewild</h2>
+    <p>Five places, days of road between them, and wolves, traders and strangers on the way. Tap a place to look closer.</p>
+    <div aria-live="polite">
+      <img id="placeArt" src="/images/place_ysmund.webp" width="760" height="760" loading="lazy" alt="">
+      <h3 id="placeName">Ysmund</h3>
+      <p id="placeText">Frozen quays, crooked houses and the beacon on its cliff. Home, for now.</p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap know" aria-labelledby="know">
+  <h2 id="know">Before you sail</h2>
+  <dl>
+    <div><dt>Nothing to install</dt><dd>It runs in your browser. Add it to your Home Screen and it opens like an app.</dd></div>
+    <div><dt>Works offline</dt><dd>After the first visit you can play without a connection. Your hero is saved on your own device.</dd></div>
+    <div><dt>At your own pace</dt><dd>There is no timer and there are no other players. Stop in the middle of a scene and come back tomorrow.</dd></div>
+    <div><dt>In the workshop</dt><dd>The first three chapters are written, in English. The game is now being tested and polished.</dd></div>
+  </dl>
+</section>
+
+<section class="closing">
+  <img src="/images/scene_lantern_night.webp" width="1500" height="844" loading="lazy" alt="People release paper lanterns below the Beacon on Lantern Night">
+  <h2 class="large">Lantern Night is near</h2>
+  <p class="soon">Coming soon</p>
+</section>
+</main>
+
+<footer><div class="wrap"><span>Ysmund: The Dark Beacon</span><a href="/privacy">Privacy</a></div></footer>
+</body>
+</html>
