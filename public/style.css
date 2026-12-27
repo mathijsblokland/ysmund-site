@@ -154,17 +154,14 @@ figcaption{margin-top:24px}figcaption h3{margin-bottom:6px}
 .chart{flex:1 1 320px;max-width:540px;position:relative;aspect-ratio:3/4;border-radius:10px;overflow:hidden;box-shadow:0 0 0 1px #4A5F6F}
 .chart>img,.chart>svg{position:absolute;inset:0;width:100%;height:100%}
 .chart path{fill:none;stroke:var(--gold);stroke-width:2.4;stroke-linecap:round;stroke-dasharray:.1 7}
-.pin{position:absolute;translate:-50% -38px;width:76px;height:76px;padding:0;border:0;background:none;color:var(--bright)}
-.pin img{width:76px;height:76px;object-fit:cover;border-radius:50%;border:3px solid #8FA3B1}
-.pin[aria-pressed=true] img,.pin:hover img{border-color:var(--gold)}
-.pin span{position:absolute;top:80px;left:50%;translate:-50%;white-space:nowrap;padding:1px 9px;border-radius:4px;background:var(--night);font:700 16px/1.4 var(--sc)}
-.pin.ysmund{left:23.6%;top:42.7%}.pin.camp{left:60.5%;top:18.5%}.pin.greyhold{left:81.5%;top:60%}.pin.saltmere{left:32.8%;top:77.7%}.pin.ruin{left:13.8%;top:17.3%}
-.pin.ruin span{translate:-32%}
+.pin{position:absolute;left:23.6%;top:42.7%;translate:-50% -38px;width:76px;color:var(--bright)}
+.pin img{width:76px;height:76px;object-fit:cover;border-radius:50%;border:4px solid var(--gold)}
+.pin span{position:absolute;top:80px;left:50%;translate:-50%;padding:1px 9px;border-radius:4px;background:var(--night);font:700 16px/1.4 var(--sc)}
+/* the other towns stay a secret: a dot, no name */
+.dot{position:absolute;translate:-50% -50%;width:18px;height:18px;border-radius:50%;background:var(--gold);border:4px solid var(--night)}
+.north{left:60.5%;top:18.5%}.east{left:81.5%;top:60%}.south{left:32.8%;top:77.7%}
 .place{flex:1 1 320px;max-width:480px}
-.place>p{margin-bottom:28px}
-#placeArt{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:10px;background:var(--band)}
-#placeName{margin:18px 0 4px;font-size:34px}
-#placeText{min-height:94px}
+.place img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:10px;margin-top:26px}
 
 /* stores */
 .app{background:var(--band);margin-bottom:clamp(56px,6vw,84px);padding-block:clamp(48px,5vw,68px)}
